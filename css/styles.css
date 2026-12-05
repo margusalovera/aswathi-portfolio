@@ -509,3 +509,39 @@ p{margin:0}
 .fl-1{top:14%}
 .fl-paper{top:80%;left:35%}
 @media (max-width:640px){.fl-paper{top:auto;bottom:4%;left:auto;right:6%}}
+
+/* ===== Colour bands: each section is a full-width sheet that slides over the last ===== */
+main{position:relative;z-index:0}
+main>.section,#contact{position:relative;isolation:isolate;padding-top:96px;padding-bottom:112px}
+main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;top:-44px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);border-radius:44px 44px 0 0;background:var(--band,var(--bg));box-shadow:0 -18px 40px -26px rgba(38,48,31,.35)}
+#work{--band:var(--surface)}
+#concept{--band:var(--tint)}
+#film{--band:#26301F}
+#photos{--band:#EFE7DA}
+#writing{--band:var(--surface)}
+#about{--band:var(--mint)}
+#contact{--band:var(--bg);padding-bottom:72px}
+.foot{position:relative;background:var(--bg)}
+.foot::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:var(--bg)}
+
+/* film band is dark: light type on it */
+#film .eyebrow{color:#E9B79F}
+#film h2,#film h3{color:#F4F1E8}
+#film .film-meta{color:rgba(244,241,232,.65)}
+#film .film-tabs{background:rgba(255,255,255,.08);box-shadow:none}
+#film .film-tabs .tab{color:rgba(244,241,232,.7)}
+#film .film-tabs .tab:hover{color:#fff}
+#film .film-tabs .tab.is-on{background:#F4F1E8;color:#26301F}
+#film .player{background:#141A11;box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}
+#film .vcard{border-color:rgba(255,255,255,.06)}
+
+/* cards on the white bands get the sage surface so they still read as cards */
+#work .tile,#writing .press-card{background:var(--bg)}
+#writing .substack{background:var(--bg)}
+#writing .post{background:var(--surface)}
+#about .about-short{background:var(--surface)}
+
+@media (max-width:640px){
+  main>.section,#contact{padding-top:64px;padding-bottom:80px}
+  main>.section::before,#contact::before{top:-28px;border-radius:28px 28px 0 0}
+}
