@@ -210,5 +210,52 @@
   resume.addEventListener('click', function (e) { if (e.target === resume) closeResume(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !resume.hidden) closeResume(); });
 
+  // Hero: typing line
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var typed = document.querySelector('.typed');
+  if (typed) {
+    var words = typed.dataset.words.split('|');
+    if (reduce) { typed.textContent = words[0]; }
+    else {
+      var w = 0, c = 0, deleting = false;
+      (function tick() {
+        var word = words[w];
+        if (!deleting) {
+          c++; typed.textContent = word.slice(0, c);
+          if (c === word.length) { deleting = true; return setTimeout(tick, 1700); }
+          return setTimeout(tick, 70 + Math.random() * 50);
+        }
+        c--; typed.textContent = word.slice(0, c);
+        if (c === 0) { deleting = false; w = (w + 1) % words.length; return setTimeout(tick, 350); }
+        setTimeout(tick, 35);
+      })();
+    }
+  }
+
+  // Hero: floating things drift at different speeds as you scroll, content eases away
+  var hero = document.getElementById('hero');
+  if (hero && !reduce) {
+    var fls = hero.querySelectorAll('.fl');
+    var heroText = hero.querySelector('.hero-text');
+    var heroSide = hero.querySelector('.hero-side');
+    var ticking = false;
+    var onHeroScroll = function () {
+      ticking = false;
+      var y = window.scrollY;
+      var h = hero.offsetHeight || 1;
+      if (y > h * 1.5) return;
+      fls.forEach(function (f) { f.style.setProperty('--py', (y * parseFloat(f.dataset.speed || 0)).toFixed(1) + 'px'); });
+      var t = Math.min(y / h, 1);
+      heroText.style.transform = 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)';
+      heroText.style.opacity = (1 - t * 0.9).toFixed(3);
+      if (heroSide) {
+        heroSide.style.transform = 'translate3d(0,' + (y * 0.08).toFixed(1) + 'px,0) scale(' + (1 - t * 0.05).toFixed(3) + ')';
+        heroSide.style.opacity = (1 - t * 0.7).toFixed(3);
+      }
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onHeroScroll); } }, { passive: true });
+    onHeroScroll();
+  }
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();

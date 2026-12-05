@@ -461,3 +461,51 @@ p{margin:0}
 }
 .lightbox.is-video .lb-stage video{background:transparent}
 .panel-head:empty{display:none}
+
+/* ===== Hero: typing headline, floating writer's things, scroll effect ===== */
+.hero{position:relative;isolation:isolate}
+.hero-text,.hero-side{position:relative;z-index:1;will-change:transform,opacity}
+.hero-bg{position:absolute;z-index:0;top:-80px;bottom:-40px;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.fl{position:absolute;display:block;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.fl>i{display:block;font-style:normal;animation:drift var(--d,14s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes drift{0%{transform:translate(0,0) rotate(var(--r0,-6deg))}50%{transform:translate(var(--dx,14px),var(--dy,-22px)) rotate(var(--r1,6deg))}100%{transform:translate(calc(var(--dx,14px)*-.6),calc(var(--dy,-22px)*.5)) rotate(var(--r0,-6deg))}}
+.fl-blob>i{border-radius:46% 54% 60% 40% / 52% 44% 56% 48%;filter:blur(2px)}
+.fl-1{top:4%;left:-6%}.fl-1>i{width:420px;height:380px;background:radial-gradient(circle at 35% 35%,rgba(181,83,47,.16),rgba(181,83,47,0) 70%);--d:18s;--dx:40px;--dy:30px}
+.fl-2{bottom:-8%;right:-8%}.fl-2>i{width:520px;height:460px;background:radial-gradient(circle at 60% 40%,rgba(120,150,100,.22),rgba(120,150,100,0) 70%);--d:22s;--dx:-36px;--dy:-26px}
+.fl-quote>i{font-family:var(--display);font-size:180px;line-height:1;color:var(--accent);opacity:.12}
+.fl-3{top:6%;left:44%}.fl-3>i{--d:12s;--r0:-10deg;--r1:4deg}
+.fl-10{bottom:6%;left:6%}.fl-10>i{font-size:140px;opacity:.1;--d:15s;--dl:-4s}
+.fl-nib{top:18%;right:4%;color:var(--accent);opacity:.22}.fl-nib svg{width:64px;height:64px;display:block}.fl-nib>i{--d:11s;--r0:-18deg;--r1:10deg;--dy:-30px}
+.fl-paper{top:62%;left:40%}.fl-paper>i{width:92px;height:116px;border-radius:8px;background:var(--surface);box-shadow:0 14px 30px -14px rgba(38,48,31,.35);padding:16px 12px;display:flex;flex-direction:column;gap:9px;opacity:.75;--d:16s;--r0:8deg;--r1:-4deg}
+.fl-paper b{display:block;height:3px;border-radius:2px;background:var(--tint)}.fl-paper b:nth-child(2){width:80%}.fl-paper b:nth-child(4){width:60%}
+.fl-aa{top:72%;right:30%}.fl-aa>i{font-family:var(--display);font-style:italic;font-size:64px;color:var(--ink);opacity:.07;--d:13s;--dl:-3s}
+.fl-star{top:10%;left:30%}.fl-star>i{font-size:26px;color:var(--accent);opacity:.35;--d:9s;--r0:0deg;--r1:90deg}
+.fl-dot>i{width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:.3}
+.fl-8{top:46%;left:52%}.fl-8>i{--d:8s;--dy:-34px}
+.fl-9{top:84%;right:12%}.fl-9>i{width:8px;height:8px;background:var(--ink);opacity:.18;--d:10s;--dl:-2s}
+.fl-ring{top:30%;left:-2%}.fl-ring>i{width:120px;height:120px;border-radius:50%;border:2px dashed rgba(181,83,47,.22);--d:20s;--r0:0deg;--r1:120deg}
+
+.hero-title{display:flex;flex-direction:column;gap:6px}
+.hero-title .hello{display:block}
+.hero-title .iam{display:block;min-height:2.3em;font-size:.72em;color:var(--body)}
+.typed{font-style:italic;color:var(--accent)}
+.caret{display:inline-block;width:3px;height:.95em;margin-left:4px;vertical-align:-.1em;background:var(--accent);border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:960px){.hero-title .iam{min-height:2.4em}}
+@media (max-width:640px){
+  .fl-1>i{width:260px;height:240px}.fl-2>i{width:300px;height:280px}
+  .fl-3{left:62%}.fl-3>i{font-size:120px}.fl-10>i{font-size:96px}
+  .fl-paper{top:auto;bottom:4%;left:auto;right:6%}.fl-paper>i{width:64px;height:80px;padding:10px 8px;gap:6px}
+  .fl-aa,.fl-ring{display:none}
+  .fl-nib{top:8%}.fl-nib svg{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.fl>i,.caret{animation:none}.fl{transform:none}}
+.hero-title .iam{min-height:0;white-space:nowrap}
+@media (max-width:960px){.hero-title .iam{min-height:0}}
+@media (max-width:640px){.hero-title .iam{font-size:.62em}}
+@media (max-width:370px){.hero-title .iam{font-size:.55em}}
+.fl-quote>i{opacity:.16}.fl-nib{opacity:.3}.fl-paper>i{opacity:.9}
+.fl-1{top:14%}
+.fl-paper{top:80%;left:35%}
+@media (max-width:640px){.fl-paper{top:auto;bottom:4%;left:auto;right:6%}}
