@@ -411,18 +411,28 @@
   </footer>
  </div>
 </div>
-<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
  <div class="lb-shell">
-  <div class="lb-stage"></div>
-  <div class="lb-bar">
-   <div class="lb-info"><span class="lb-kicker"></span><p class="lb-cap"></p></div>
-   <div class="lb-actions">
-    <a class="lb-ext" href="#" target="_blank" rel="noopener" hidden>Instagram ↗</a>
-    <span class="lb-count" aria-live="polite"></span>
+  <header class="lb-head">
+   <div class="lb-head-l"><span class="lb-source"></span><span class="lb-count" aria-live="polite"></span></div>
+   <div class="lb-head-r">
     <button class="lb-nav lb-prev" type="button" aria-label="Previous">←</button>
     <button class="lb-nav lb-next" type="button" aria-label="Next">→</button>
     <button class="lb-close" type="button" aria-label="Close">×</button>
    </div>
+  </header>
+  <div class="lb-body">
+   <div class="lb-stage"></div>
+   <aside class="lb-side">
+    <h3 class="lb-cap" id="lb-title"></h3>
+    <div class="lb-pills"><span class="lb-pill"><small>Brand</small><b class="lb-brand"></b></span><span class="lb-pill"><small>Category</small><b class="lb-kicker"></b></span><span class="lb-pill"><small>Format</small><b class="lb-format"></b></span></div>
+    <p class="lb-desc"></p>
+    <div class="lb-cta">
+     <a class="btn btn-primary lb-ext" href="#" target="_blank" rel="noopener" hidden>View on Instagram ↗</a>
+     <a class="btn btn-soft lb-full" href="#" target="_blank" rel="noopener">Open full size ↗</a>
+    </div>
+    <p class="lb-hint">Use ← → keys or swipe to browse. Esc to close.</p>
+   </aside>
   </div>
  </div>
 </div>

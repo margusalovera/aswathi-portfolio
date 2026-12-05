@@ -102,6 +102,11 @@
   var kicker = lb.querySelector('.lb-kicker');
   var count = lb.querySelector('.lb-count');
   var ext = lb.querySelector('.lb-ext');
+  var source = lb.querySelector('.lb-source');
+  var brandEl = lb.querySelector('.lb-brand');
+  var formatEl = lb.querySelector('.lb-format');
+  var desc = lb.querySelector('.lb-desc');
+  var full = lb.querySelector('.lb-full');
   var list = [], idx = 0, lastFocus = null;
 
   function visibleInGroup(group) {
@@ -124,14 +129,27 @@
     }
     stage.appendChild(node);
     cap.textContent = el.dataset.title || '';
-    var card = el.closest('.tile, .vcard, .press-card');
-    var k = card && card.querySelector('.tile-kicker');
-    kicker.textContent = k ? k.textContent : '';
-    kicker.hidden = !k;
-    var link = card && card.querySelector('.tile-link');
+    var card = el.closest('.tile, .vcard, .press-card') || el;
+    var k = card.querySelector('.tile-kicker');
+    var panel = el.closest('.panel');
+    var tab = panel && panel.id ? document.querySelector('[aria-controls="' + panel.id + '"]') : null;
+    var brand = tab ? tab.textContent.trim() : panel && panel.classList.contains('concept-panel') ? 'Spec ads' : el.closest('#photos') ? 'Photography' : el.closest('#writing') ? 'The Hindu' : el.closest('#film') ? 'Film' : 'Aswathi Haridas';
+    var cat = k ? k.textContent : el.closest('#photos') ? 'Photo' : '';
+    if (panel && panel.classList.contains('concept-panel') && k) { brand = k.textContent; cat = 'Spec ad'; if (brand === 'Comics') cat = 'Comic strip'; }
+    source.textContent = brand;
+    brandEl.textContent = brand;
+    kicker.textContent = cat || '–';
+    kicker.parentNode.hidden = !cat;
+    formatEl.textContent = el.dataset.type === 'video' ? 'Video' : 'Image';
+    var d = card.querySelector('.vcard-desc, .post-desc');
+    desc.textContent = d ? d.textContent : '';
+    desc.hidden = !d;
+    var link = card.querySelector('.tile-link');
     ext.hidden = !link;
     if (link) ext.href = link.href;
-    count.textContent = list.length > 1 ? (idx + 1) + ' / ' + list.length : '';
+    full.href = el.dataset.src;
+    full.textContent = el.dataset.type === 'video' ? 'Open video ↗' : 'Open full size ↗';
+    count.textContent = list.length > 1 ? (idx + 1) + ' of ' + list.length : '';
     prev.hidden = next.hidden = list.length < 2;
   }
   function open(el) {
@@ -156,7 +174,7 @@
   lb.querySelector('.lb-close').addEventListener('click', close);
   prev.addEventListener('click', function () { show(idx - 1); });
   next.addEventListener('click', function () { show(idx + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage || e.target.classList.contains('lb-shell')) close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) return;
     if (e.key === 'Escape') close();
