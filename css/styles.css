@@ -460,3 +460,4 @@ p{margin:0}
   .lightbox.is-video .lb-cap{font-size:20px}
 }
 .lightbox.is-video .lb-stage video{background:transparent}
+.panel-head:empty{display:none}
