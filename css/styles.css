@@ -608,3 +608,22 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 @media (max-width:640px){.hp-back{inset:12px -8px -8px 12px;border-radius:22px}.hp-frame{border-radius:22px}.hp-tag-loc{left:-6px}.hp-tag-role{right:-6px}.hp-tag{font-size:12px;padding:7px 11px}.hp-tag-role{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.hp-frame{clip-path:none;animation:none}.hp-frame img{animation:none;scale:1}.hp-tag{opacity:1;animation:none}}
 .hp-frame img{height:112%;object-position:52% 78%}
+
+/* ===== Portrait v2: dark black-and-white backdrop, her in colour popping out of the frame ===== */
+.hero-photo.is-filled{--top:16%}
+.hero-photo.is-filled .hp-back{inset:calc(var(--top) + 18px) -14px -14px 18px}
+.hero-photo.is-filled .hp-frame{inset:var(--top) 0 0 0;background:#14170F;clip-path:none;animation:hpFade .9s .1s ease-out both}
+@keyframes hpFade{from{opacity:0}}
+.hero-photo.is-filled .hp-frame img{position:absolute;left:0;right:0;bottom:0;top:calc(var(--top) / (1 - var(--top)) * -100%);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transform:none;animation:none;scale:1;filter:contrast(1.05)}
+.hero-photo.is-filled .hp-frame{overflow:hidden}
+.hero-photo.is-filled .hp-frame::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 80% at 50% 100%,rgba(181,83,47,.35),rgba(181,83,47,0) 60%),linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45));pointer-events:none}
+.hp-cut{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;object-position:50% 100%;border-radius:0 0 26px 26px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45)) saturate(1.08);transform-origin:50% 100%;animation:hpRise 1s .35s cubic-bezier(.2,.8,.2,1) both;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes hpRise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.hero-photo.is-filled:hover .hp-cut{transform:translateY(-6px) scale(1.03)}
+.hero-photo.is-filled .hp-frame::after{z-index:1}
+.hero-photo.is-filled .hp-tag{z-index:3}
+.hero-photo.is-filled .hp-tag-loc{top:calc(var(--top) + 8%)}
+@media (prefers-reduced-motion:reduce){.hp-cut,.hero-photo.is-filled .hp-frame{animation:none}}
+.hero-photo.is-filled .hp-frame{transform:none}
+.hero-photo.is-filled .hp-frame img{top:auto;bottom:0;height:calc(100% / 0.84);aspect-ratio:auto}
+@media (max-width:640px){.hero-photo.is-filled .hp-back{inset:calc(var(--top) + 12px) -4px -8px 12px;transform:rotate(2deg)}.hero-photo.is-filled .hp-tag-role{right:-4px}.hero-photo.is-filled .hp-tag-loc{left:-4px}}

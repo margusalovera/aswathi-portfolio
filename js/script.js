@@ -273,19 +273,21 @@
   var hp = document.querySelector('.hero-photo.is-filled');
   if (hp && !reduce) {
     var frame = hp.querySelector('.hp-frame');
+    var cutImg2 = hp.querySelector('.hp-cut');
     hp.addEventListener('pointermove', function (e) {
       var r = hp.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (cutImg2) cutImg2.style.rotate = 'y ' + ((x - .5) * 6).toFixed(2) + 'deg';
       frame.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
       frame.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
       frame.style.setProperty('--gx', (x * 100).toFixed(0) + '%');
       frame.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
     });
     hp.addEventListener('pointerleave', function () { frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); });
-    var img = frame.querySelector('img');
+    var cutImg = hp.querySelector('.hp-cut');
     window.addEventListener('scroll', function () {
       var y = window.scrollY; if (y > 1200) return;
-      img.style.setProperty('--imgy', (-y * 0.08).toFixed(1) + 'px');
+      if (cutImg) cutImg.style.translate = '0 ' + (-y * 0.06).toFixed(1) + 'px';
     }, { passive: true });
   }
 
