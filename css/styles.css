@@ -545,3 +545,6 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
   main>.section,#contact{padding-top:64px;padding-bottom:80px}
   main>.section::before,#contact::before{top:-28px;border-radius:28px 28px 0 0}
 }
+/* leave room under the hero so the first band never covers the intro card */
+.hero.wrap{padding-bottom:120px}
+@media (max-width:640px){.hero.wrap{padding-bottom:84px}}
