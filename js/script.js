@@ -121,9 +121,7 @@
   var ext = lb.querySelector('.lb-ext');
   var source = lb.querySelector('.lb-source');
   var brandEl = lb.querySelector('.lb-brand');
-  var formatEl = lb.querySelector('.lb-format');
   var desc = lb.querySelector('.lb-desc');
-  var full = lb.querySelector('.lb-full');
   var list = [], idx = 0, lastFocus = null;
 
   function visibleInGroup(group) {
@@ -157,7 +155,6 @@
     brandEl.textContent = brand;
     kicker.textContent = cat || '–';
     kicker.parentNode.hidden = !cat;
-    formatEl.textContent = el.dataset.type === 'video' ? 'Video' : 'Image';
     var d = card.querySelector('.vcard-desc, .post-desc');
     desc.textContent = d ? d.textContent : '';
     desc.hidden = !d;
@@ -166,9 +163,7 @@
     if (link) ext.href = link.href;
     var isVideo = el.dataset.type === 'video';
     lb.classList.toggle('is-video', isVideo);
-    full.hidden = isVideo;
-    full.href = el.dataset.src;
-    lb.querySelector('.lb-cta').hidden = isVideo && ext.hidden;
+    lb.querySelector('.lb-cta').hidden = ext.hidden;
     count.textContent = list.length > 1 ? (idx + 1) + ' of ' + list.length : '';
     prev.hidden = next.hidden = list.length < 2;
   }
