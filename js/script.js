@@ -10,6 +10,21 @@
     if (e.target.tagName === 'A') { links.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); }
   });
 
+  // Nav: sliding pill indicator that follows the active section and the hovered link
+  var ind = links.querySelector('.nav-ind');
+  function moveInd(a) {
+    if (!ind) return;
+    if (!a || window.innerWidth <= 820) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1';
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { moveInd(a); links.classList.add('is-hovering'); a.classList.add('is-hover'); });
+    a.addEventListener('mouseleave', function () { links.classList.remove('is-hovering'); a.classList.remove('is-hover'); moveInd(links.querySelector('a.is-active')); });
+  });
+  window.addEventListener('resize', function () { moveInd(links.querySelector('a.is-active')); });
+
   // Nav shadow + active link
   var nav = document.querySelector('.nav');
   var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
@@ -19,13 +34,15 @@
     links.querySelectorAll('a').forEach(function (a) { navMap[a.getAttribute('href').slice(1)] = a; });
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && navMap[en.target.id]) {
-          Object.values(navMap).forEach(function (a) { a.classList.remove('is-active'); });
-          navMap[en.target.id].classList.add('is-active');
-        }
+        if (!en.isIntersecting) return;
+        Object.values(navMap).forEach(function (a) { a.classList.remove('is-active'); });
+        var target = navMap[en.target.id] || (en.target.id === 'concept' ? navMap.work : null);
+        if (target) target.classList.add('is-active');
+        if (!links.classList.contains('is-hovering')) moveInd(target);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ['hero', 'concept', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
 
     // Reveal on scroll
     var rev = new IntersectionObserver(function (entries) {
