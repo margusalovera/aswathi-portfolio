@@ -412,3 +412,6 @@ p{margin:0}
   .deck,.press-card,.post{padding:8px;border-radius:20px}
   .post-title{font-size:21px}
 }
+/* film tabs */
+.film-meta{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 12px}
+.film[hidden]{display:none}

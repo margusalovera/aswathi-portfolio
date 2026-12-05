@@ -279,10 +279,24 @@
 </section>
 
 <section class="section wrap" id="film">
- <div class="sec-head"><p class="eyebrow">Film</p><h2>Disha</h2><p class="sec-sub">A short film · 17 min · Plays in 5 parts, pick up from any part.</p></div>
- <div class="player">
-  <video id="disha" controls preload="none" playsinline poster="assets/img/disha-still.jpg" src="assets/video/disha-part1.mp4"></video>
-  <div class="parts" role="group" aria-label="Disha parts"><button class="part is-on" data-src="assets/video/disha-part1.mp4" data-poster="assets/img/disha-part1-poster.jpg" aria-pressed="true"><b>Part 1</b><span>0:00 – 3:30</span></button><button class="part" data-src="assets/video/disha-part2.mp4" data-poster="assets/img/disha-part2-poster.jpg" aria-pressed="false"><b>Part 2</b><span>3:30 – 7:00</span></button><button class="part" data-src="assets/video/disha-part3.mp4" data-poster="assets/img/disha-part3-poster.jpg" aria-pressed="false"><b>Part 3</b><span>7:00 – 10:30</span></button><button class="part" data-src="assets/video/disha-part4.mp4" data-poster="assets/img/disha-part4-poster.jpg" aria-pressed="false"><b>Part 4</b><span>10:30 – 14:00</span></button><button class="part" data-src="assets/video/disha-part5.mp4" data-poster="assets/img/disha-part5-poster.jpg" aria-pressed="false"><b>Part 5</b><span>14:00 – 17:28</span></button></div>
+ <div class="sec-head"><p class="eyebrow">Film</p><h2>Short films</h2><p class="sec-sub">Each film plays in parts. Pick up from any part, and the next one starts on its own.</p></div>
+ <div class="tabs film-tabs" role="tablist" aria-label="Films">
+  <button role="tab" id="ftab-claw" aria-controls="film-claw" aria-selected="true" class="tab ftab is-on">Claw Machine</button>
+  <button role="tab" id="ftab-disha" aria-controls="film-disha" aria-selected="false" class="tab ftab">Disha</button>
+ </div>
+ <div class="film" id="film-claw" role="tabpanel" aria-labelledby="ftab-claw">
+  <p class="film-meta">Claw Machine · Short film · 13 min · 4 parts</p>
+  <div class="player">
+   <video controls preload="none" playsinline poster="assets/img/claw-still.jpg" src="assets/video/claw-part1.mp4"></video>
+   <div class="parts" role="group" aria-label="Claw Machine parts"><button class="part is-on" data-src="assets/video/claw-part1.mp4" data-poster="assets/img/claw-part1-poster.jpg" aria-pressed="true"><b>Part 1</b><span>0:00 – 3:20</span></button><button class="part" data-src="assets/video/claw-part2.mp4" data-poster="assets/img/claw-part2-poster.jpg" aria-pressed="false"><b>Part 2</b><span>3:20 – 6:40</span></button><button class="part" data-src="assets/video/claw-part3.mp4" data-poster="assets/img/claw-part3-poster.jpg" aria-pressed="false"><b>Part 3</b><span>6:40 – 10:00</span></button><button class="part" data-src="assets/video/claw-part4.mp4" data-poster="assets/img/claw-part4-poster.jpg" aria-pressed="false"><b>Part 4</b><span>10:00 – 13:21</span></button></div>
+  </div>
+ </div>
+ <div class="film" id="film-disha" role="tabpanel" aria-labelledby="ftab-disha" hidden>
+  <p class="film-meta">Disha · Short film · 17 min · 5 parts</p>
+  <div class="player">
+   <video id="disha" controls preload="none" playsinline poster="assets/img/disha-still.jpg" src="assets/video/disha-part1.mp4"></video>
+   <div class="parts" role="group" aria-label="Disha parts"><button class="part is-on" data-src="assets/video/disha-part1.mp4" data-poster="assets/img/disha-part1-poster.jpg" aria-pressed="true"><b>Part 1</b><span>0:00 – 3:30</span></button><button class="part" data-src="assets/video/disha-part2.mp4" data-poster="assets/img/disha-part2-poster.jpg" aria-pressed="false"><b>Part 2</b><span>3:30 – 7:00</span></button><button class="part" data-src="assets/video/disha-part3.mp4" data-poster="assets/img/disha-part3-poster.jpg" aria-pressed="false"><b>Part 3</b><span>7:00 – 10:30</span></button><button class="part" data-src="assets/video/disha-part4.mp4" data-poster="assets/img/disha-part4-poster.jpg" aria-pressed="false"><b>Part 4</b><span>10:30 – 14:00</span></button><button class="part" data-src="assets/video/disha-part5.mp4" data-poster="assets/img/disha-part5-poster.jpg" aria-pressed="false"><b>Part 5</b><span>14:00 – 17:28</span></button></div>
+  </div>
  </div>
  <div class="sec-head sec-head-sm"><h3>Short videos</h3></div>
  <div class="vgrid"><button class="vcard" data-group="shorts" data-type="video" data-src="assets/video/past-forward.mp4" data-poster="assets/img/past-forward-poster.jpg" data-title="Past Forward">

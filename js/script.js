@@ -37,7 +37,7 @@
   }
 
   // Brand tabs
-  var tabs = document.querySelectorAll('.tab');
+  var tabs = document.querySelectorAll('#work .tab');
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) {
@@ -61,20 +61,36 @@
     });
   });
 
-  // Disha parts
-  var disha = document.getElementById('disha');
-  document.querySelectorAll('.part').forEach(function (btn, i, all) {
-    btn.addEventListener('click', function () {
-      all.forEach(function (b) { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', b === btn); });
-      disha.poster = btn.dataset.poster;
-      disha.src = btn.dataset.src;
-      disha.play().catch(function () {});
+  // Film players: parts per film, auto-advance, one film tab at a time
+  var players = document.querySelectorAll('.player');
+  function pauseAll() { players.forEach(function (pl) { var v = pl.querySelector('video'); if (v && !v.paused) v.pause(); }); }
+  players.forEach(function (pl) {
+    var video = pl.querySelector('video');
+    var parts = pl.querySelectorAll('.part');
+    parts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        parts.forEach(function (b) { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', b === btn); });
+        video.poster = btn.dataset.poster;
+        video.src = btn.dataset.src;
+        video.play().catch(function () {});
+      });
+    });
+    video.addEventListener('ended', function () {
+      var i = Array.prototype.findIndex.call(parts, function (b) { return b.classList.contains('is-on'); });
+      if (i > -1 && i < parts.length - 1) parts[i + 1].click();
     });
   });
-  disha.addEventListener('ended', function () {
-    var parts = document.querySelectorAll('.part');
-    var idx = Array.prototype.findIndex.call(parts, function (b) { return b.classList.contains('is-on'); });
-    if (idx > -1 && idx < parts.length - 1) parts[idx + 1].click();
+  var ftabs = document.querySelectorAll('.ftab');
+  ftabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      pauseAll();
+      ftabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on);
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
   });
 
   // Lightbox
@@ -113,7 +129,7 @@
     if (!list.length) list = [el];
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
-    if (!disha.paused) disha.pause();
+    pauseAll();
     show(Math.max(0, list.indexOf(el)));
     lb.querySelector('.lb-close').focus();
   }
