@@ -99,6 +99,9 @@
   var cap = lb.querySelector('.lb-cap');
   var prev = lb.querySelector('.lb-prev');
   var next = lb.querySelector('.lb-next');
+  var kicker = lb.querySelector('.lb-kicker');
+  var count = lb.querySelector('.lb-count');
+  var ext = lb.querySelector('.lb-ext');
   var list = [], idx = 0, lastFocus = null;
 
   function visibleInGroup(group) {
@@ -121,6 +124,14 @@
     }
     stage.appendChild(node);
     cap.textContent = el.dataset.title || '';
+    var card = el.closest('.tile, .vcard, .press-card');
+    var k = card && card.querySelector('.tile-kicker');
+    kicker.textContent = k ? k.textContent : '';
+    kicker.hidden = !k;
+    var link = card && card.querySelector('.tile-link');
+    ext.hidden = !link;
+    if (link) ext.href = link.href;
+    count.textContent = list.length > 1 ? (idx + 1) + ' / ' + list.length : '';
     prev.hidden = next.hidden = list.length < 2;
   }
   function open(el) {
@@ -145,7 +156,7 @@
   lb.querySelector('.lb-close').addEventListener('click', close);
   prev.addEventListener('click', function () { show(idx - 1); });
   next.addEventListener('click', function () { show(idx + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage || e.target.classList.contains('lb-shell')) close(); });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) return;
     if (e.key === 'Escape') close();
