@@ -147,8 +147,11 @@
     var link = card.querySelector('.tile-link');
     ext.hidden = !link;
     if (link) ext.href = link.href;
+    var isVideo = el.dataset.type === 'video';
+    lb.classList.toggle('is-video', isVideo);
+    full.hidden = isVideo;
     full.href = el.dataset.src;
-    full.textContent = el.dataset.type === 'video' ? 'Open video ↗' : 'Open full size ↗';
+    lb.querySelector('.lb-cta').hidden = isVideo && ext.hidden;
     count.textContent = list.length > 1 ? (idx + 1) + ' of ' + list.length : '';
     prev.hidden = next.hidden = list.length < 2;
   }
