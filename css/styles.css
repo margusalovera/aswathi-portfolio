@@ -627,3 +627,8 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 .hero-photo.is-filled .hp-frame{transform:none}
 .hero-photo.is-filled .hp-frame img{top:auto;bottom:0;height:calc(100% / 0.84);aspect-ratio:auto}
 @media (max-width:640px){.hero-photo.is-filled .hp-back{inset:calc(var(--top) + 12px) -4px -8px 12px;transform:rotate(2deg)}.hero-photo.is-filled .hp-tag-role{right:-4px}.hero-photo.is-filled .hp-tag-loc{left:-4px}}
+/* hero copy: short lines with breathing room */
+.hero-copy{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.hero-copy p{margin:0}
+.hero-copy em{font-family:var(--display);font-style:italic;color:var(--accent)}
+.hero-copy .hero-ask{margin-top:6px;font-family:var(--display);font-size:1.25em;color:var(--ink)}
