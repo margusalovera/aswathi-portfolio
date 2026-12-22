@@ -657,3 +657,8 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 @media (max-width:640px){.film-desc{font-size:15.5px}}
 /* film descriptions: more prominent */
 .film-desc{margin:2px 0 20px;font-family:var(--display);font-weight:400;font-style:italic;font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:#F4F1E8;text-wrap:balance}
+/* short videos: every card the same size */
+.vgrid{align-items:stretch;grid-auto-rows:1fr}
+.vcard{height:100%}
+.vcard-body{flex:1}
+.vcard-desc{-webkit-line-clamp:2}
