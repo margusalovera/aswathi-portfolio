@@ -662,3 +662,6 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 .vcard{height:100%}
 .vcard-body{flex:1}
 .vcard-desc{-webkit-line-clamp:2}
+/* short videos: full descriptions, no label pills */
+.vgrid .tile-kicker{display:none}
+.vgrid .vcard-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
