@@ -653,3 +653,5 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 @media (max-width:1240px){.hero-photo.is-filled .hp-back{right:-6px;transform:rotate(2deg)}}
 #concept .sec-head{margin-bottom:6px}
 #concept .spec-h{font-size:clamp(32px,4.2vw,48px)}
+.film-desc{margin:-4px 0 16px;max-width:62ch;font-size:17px;line-height:1.6;color:rgba(244,241,232,.88)}
+@media (max-width:640px){.film-desc{font-size:15.5px}}
