@@ -635,3 +635,10 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 /* brand work: pictures only, no caption under each card (titles still show in the pop-up) */
 #work .tile-cap{display:none}
 #work .tile-link{margin:8px 2px 2px}
+/* brand intros */
+.panel-head{align-items:flex-start;margin-bottom:24px}
+.brand-intro{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.brand-intro p{margin:0;font-size:16.5px;line-height:1.6;color:var(--body)}
+.brand-intro b{font-family:var(--display);font-weight:500;font-size:1.12em;color:var(--ink)}
+.brand-intro .brand-meta{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--accent-ink)}
+@media (max-width:640px){.brand-intro p{font-size:15.5px}}
