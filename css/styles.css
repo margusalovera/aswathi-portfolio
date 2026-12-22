@@ -655,3 +655,5 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 #concept .spec-h{font-size:clamp(32px,4.2vw,48px)}
 .film-desc{margin:-4px 0 16px;max-width:62ch;font-size:17px;line-height:1.6;color:rgba(244,241,232,.88)}
 @media (max-width:640px){.film-desc{font-size:15.5px}}
+/* film descriptions: more prominent */
+.film-desc{margin:2px 0 20px;font-family:var(--display);font-weight:400;font-style:italic;font-size:clamp(20px,2.2vw,25px);line-height:1.4;color:#F4F1E8;text-wrap:balance}
