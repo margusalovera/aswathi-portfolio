@@ -632,3 +632,6 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 .hero-copy p{margin:0}
 .hero-copy em{font-family:var(--display);font-style:italic;color:var(--accent)}
 .hero-copy .hero-ask{margin-top:6px;font-family:var(--display);font-size:1.25em;color:var(--ink)}
+/* brand work: pictures only, no caption under each card (titles still show in the pop-up) */
+#work .tile-cap{display:none}
+#work .tile-link{margin:8px 2px 2px}
