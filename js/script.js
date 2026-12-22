@@ -36,7 +36,7 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         Object.values(navMap).forEach(function (a) { a.classList.remove('is-active'); });
-        var target = navMap[en.target.id] || (en.target.id === 'concept' ? navMap.work : null);
+        var target = navMap[en.target.id] || null;
         if (target) target.classList.add('is-active');
         if (!links.classList.contains('is-hovering')) moveInd(target);
       });

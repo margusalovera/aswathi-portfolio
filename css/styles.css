@@ -642,3 +642,10 @@ main>.section::before,#contact::before{content:"";position:absolute;z-index:-1;t
 .brand-intro b{font-family:var(--display);font-weight:500;font-size:1.12em;color:var(--ink)}
 .brand-intro .brand-meta{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--accent-ink)}
 @media (max-width:640px){.brand-intro p{font-size:15.5px}}
+/* Spec work: two groups, mock-ups without captions */
+.spec-group{display:flex;flex-direction:column;gap:20px}
+.spec-group + .spec-group{margin-top:56px}
+.spec-h{font-size:24px}
+#concept .decks{grid-template-columns:repeat(2,minmax(0,1fr))}
+#concept .concept-panel .tile-cap{display:none}
+@media (max-width:640px){#concept .decks{grid-template-columns:1fr}.spec-group + .spec-group{margin-top:40px}.spec-h{font-size:21px}}
